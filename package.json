@@ -1,0 +1,14 @@
+{
+  "name": "dsh-jsonl",
+  "version": "0.1.0",
+  "description": "Structured NDJSON event output for dsh (DeepSeek Harness) headless runs — the --json that dsh does not have yet.",
+  "keywords": ["dsh", "deepseek", "deepseek-harness", "cordis", "agent", "ndjson", "jsonl", "headless"],
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": { ".": "./index.js", "./package.json": "./package.json" },
+  "bin": { "dsh-jsonl": "bin/dsh-jsonl.mjs" },
+  "files": ["index.js", "bin/", "examples/", "SCHEMA.md", "README.md", "README.zh.md"],
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=20" }
+}
