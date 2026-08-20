@@ -1,5 +1,7 @@
 # dsh-jsonl
 
+**English** · [简体中文](README.zh.md)
+
 Structured event output for [dsh](https://github.com/deepseek-ai/deepseek-harness)
 (DeepSeek Harness) headless runs — the `--json` that dsh does not have yet.
 

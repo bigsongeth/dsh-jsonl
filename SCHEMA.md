@@ -1,5 +1,7 @@
 # Event schema v1
 
+**English** · [简体中文](SCHEMA.zh.md)
+
 One JSON object per line (NDJSON), written to stderr by default.
 
 ## Envelope

@@ -1,5 +1,7 @@
 # dsh-jsonl
 
+[English](README.md) · **简体中文**
+
 给 [dsh](https://github.com/deepseek-ai/deepseek-harness)（DeepSeek Harness）的
 无人值守模式补上结构化事件输出——也就是 dsh 目前还没有的那个 `--json`。
 
@@ -50,11 +52,11 @@ dsh-jsonl --out events.ndjson "跑一下测试"    # 事件写文件
 | 环境变量 | 作用 |
 |---|---|
 | `DSH_JSONL_OUT` | `stderr`（默认）/ `stdout` / 文件路径 |
-| `DSH_JSONL_RAW=1` | 额外把未加工的 dsh 事件作为 `raw` 发出——开之前请先看 [SCHEMA.md](SCHEMA.md) 里的警告 |
+| `DSH_JSONL_RAW=1` | 额外把未加工的 dsh 事件作为 `raw` 发出——开之前请先看 [SCHEMA.zh.md](SCHEMA.zh.md) 里的警告 |
 
 ## Schema
 
-完整词表和兼容性约定见 [SCHEMA.md](SCHEMA.md)。一句话版本：`v` 只在破坏性变更时增加，
+完整词表和兼容性约定见 [SCHEMA.zh.md](SCHEMA.zh.md)。一句话版本：`v` 只在破坏性变更时增加，
 消费者**必须忽略**自己不认识的事件类型和字段。
 
 ## 与 OpenLess 的关系
