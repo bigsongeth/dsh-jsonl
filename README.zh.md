@@ -66,8 +66,7 @@ dsh-jsonl --out events.ndjson "跑一下测试"    # 事件写文件
 
 OpenLess 在生产环境中使用它——同一个文件，按版本锁定。它被列为 OpenLess 附属项目。
 
-由 [@bigsongeth](https://github.com/bigsongeth) 独立维护。有问题请在本仓库提 issue，
-不要提到 OpenLess 或 dsh 的仓库。
+有问题请在本仓库提 issue，不要提到 OpenLess 或 dsh 的仓库。
 
 ## 免责声明
 
