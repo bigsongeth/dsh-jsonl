@@ -34,11 +34,11 @@ carry `step`.
 | `tool.call` | `callId`, `name`, `arguments` | `arguments` is a JSON **string**, as the model produced it |
 | `tool.result` | `callId`, `ok`, `text`, `diffs` | `ok` is false when the tool reported an error |
 | `usage` | `inputTokens`, `outputTokens`, … | provider-dependent extra fields may appear |
-| `raw` | `event` | only when `DSH_JSONL_RAW=1`; the untouched dsh event |
+| `raw` | `event` | only when `DSH_EVENTS_RAW=1`; the untouched dsh event |
 
 ## What is deliberately left out
 
-Not an oversight — these are excluded on purpose, and only `DSH_JSONL_RAW=1`
+Not an oversight — these are excluded on purpose, and only `DSH_EVENTS_RAW=1`
 brings them back:
 
 - **`request/header`** — roughly 20 KB per run, containing the full system

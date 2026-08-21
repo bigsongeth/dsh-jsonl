@@ -33,11 +33,11 @@
 | `tool.call` | `callId`, `name`, `arguments` | `arguments` 是 JSON **字符串**，模型产出什么就是什么 |
 | `tool.result` | `callId`, `ok`, `text`, `diffs` | 工具报错时 `ok` 为 false |
 | `usage` | `inputTokens`, `outputTokens`, … | 不同供应商可能带额外字段 |
-| `raw` | `event` | 仅当 `DSH_JSONL_RAW=1`；未加工的 dsh 原始事件 |
+| `raw` | `event` | 仅当 `DSH_EVENTS_RAW=1`；未加工的 dsh 原始事件 |
 
 ## 刻意排除了什么
 
-不是疏漏，是有意为之，只有 `DSH_JSONL_RAW=1` 才会放出来：
+不是疏漏，是有意为之，只有 `DSH_EVENTS_RAW=1` 才会放出来：
 
 - **`request/header`**——单条约 20KB，内含完整的 system prompt、全部工具定义、以及用户的技能列表。一个「把什么都 dump 出来」的天真实现，会悄悄把这些全写进日志。
 - **`finish.replayState`**——体积很大的、供应商相关的回放状态。

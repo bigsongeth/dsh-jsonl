@@ -1,6 +1,6 @@
 # Persistent install: append this to your profile's cordis.patch.yml
 # (~/.dsh/profiles/<profile>/cordis.patch.yml) after
-#   dsh plugin --profile headless add dsh-jsonl
+#   dsh plugin --profile headless add dsh-events
 - insert:
-    - id: jsonl
-      name: 'dsh-jsonl'
+    - id: dsh-events
+      name: 'dsh-events'

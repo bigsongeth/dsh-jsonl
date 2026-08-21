@@ -1,4 +1,4 @@
-# dsh-jsonl
+# dsh-events
 
 **English** · [简体中文](README.zh.md)
 
@@ -34,31 +34,31 @@ indicator, you need the same thing.
 **Persistent** — install once, every headless run emits events:
 
 ```bash
-dsh plugin --profile headless add dsh-jsonl
+dsh plugin --profile headless add dsh-events
 ```
 
 then append to `~/.dsh/profiles/headless/cordis.patch.yml`:
 
 ```yaml
 - insert:
-    - id: jsonl
-      name: 'dsh-jsonl'
+    - id: dsh-events
+      name: 'dsh-events'
 ```
 
 **One-shot** — no profile changes:
 
 ```bash
-npm i -g dsh-jsonl
-dsh-jsonl "run the tests"                       # events to stderr
-dsh-jsonl --out events.ndjson "run the tests"   # events to a file
+npm i -g dsh-events
+dsh-events "run the tests"                       # events to stderr
+dsh-events --out events.ndjson "run the tests"   # events to a file
 ```
 
 ## Configuration
 
 | env | effect |
 |---|---|
-| `DSH_JSONL_OUT` | `stderr` (default), `stdout`, or a file path |
-| `DSH_JSONL_RAW=1` | also emit untouched dsh events as `raw` — see the warning in [SCHEMA.md](SCHEMA.md) before turning this on |
+| `DSH_EVENTS_OUT` | `stderr` (default), `stdout`, or a file path |
+| `DSH_EVENTS_RAW=1` | also emit untouched dsh events as `raw` — see the warning in [SCHEMA.md](SCHEMA.md) before turning this on |
 
 ## The schema
 

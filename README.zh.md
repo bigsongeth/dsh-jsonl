@@ -1,4 +1,4 @@
-# dsh-jsonl
+# dsh-events
 
 [English](README.md) · **简体中文**
 
@@ -28,31 +28,31 @@ OpenCode 有 `--format json`。只要你想把 dsh 放进 GUI、编辑器插件�
 **持久安装**——装一次，之后每次无人值守运行都带事件流：
 
 ```bash
-dsh plugin --profile headless add dsh-jsonl
+dsh plugin --profile headless add dsh-events
 ```
 
 然后往 `~/.dsh/profiles/headless/cordis.patch.yml` 里追加：
 
 ```yaml
 - insert:
-    - id: jsonl
-      name: 'dsh-jsonl'
+    - id: dsh-events
+      name: 'dsh-events'
 ```
 
 **一次性**——不动 profile 配置：
 
 ```bash
-npm i -g dsh-jsonl
-dsh-jsonl "跑一下测试"                        # 事件到 stderr
-dsh-jsonl --out events.ndjson "跑一下测试"    # 事件写文件
+npm i -g dsh-events
+dsh-events "跑一下测试"                        # 事件到 stderr
+dsh-events --out events.ndjson "跑一下测试"    # 事件写文件
 ```
 
 ## 配置
 
 | 环境变量 | 作用 |
 |---|---|
-| `DSH_JSONL_OUT` | `stderr`（默认）/ `stdout` / 文件路径 |
-| `DSH_JSONL_RAW=1` | 额外把未加工的 dsh 事件作为 `raw` 发出——开之前请先看 [SCHEMA.zh.md](SCHEMA.zh.md) 里的警告 |
+| `DSH_EVENTS_OUT` | `stderr`（默认）/ `stdout` / 文件路径 |
+| `DSH_EVENTS_RAW=1` | 额外把未加工的 dsh 事件作为 `raw` 发出——开之前请先看 [SCHEMA.zh.md](SCHEMA.zh.md) 里的警告 |
 
 ## Schema
 

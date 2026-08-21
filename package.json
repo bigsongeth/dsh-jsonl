@@ -1,7 +1,7 @@
 {
-  "name": "dsh-jsonl",
+  "name": "dsh-events",
   "version": "0.1.0",
-  "description": "Structured NDJSON event output for dsh (DeepSeek Harness) headless runs — the --json that dsh does not have yet.",
+  "description": "NDJSON event output for dsh (DeepSeek Harness) headless runs — see what the agent is doing, not just its final line.",
   "keywords": [
     "dsh",
     "deepseek",
@@ -20,7 +20,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "dsh-jsonl": "bin/dsh-jsonl.mjs"
+    "dsh-events": "bin/dsh-events.mjs"
   },
   "files": [
     "index.js",

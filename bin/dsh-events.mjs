@@ -2,8 +2,8 @@
 // One-shot wrapper: run a dsh headless task and stream its events as NDJSON,
 // without touching the user's profile configuration.
 //
-//   dsh-jsonl "run the tests"
-//   dsh-jsonl --profile headless --out events.ndjson "run the tests"
+//   dsh-events "run the tests"
+//   dsh-events --profile headless --out events.ndjson "run the tests"
 //
 // It writes a throwaway patch overlay to a temp dir, points `dsh --patch` at it,
 // and removes it afterwards. For a permanent install that needs no wrapper, see
@@ -24,18 +24,18 @@ for (let i = 0; i < argv.length; i++) {
   if (argv[i] === '--profile') profile = argv[++i]
   else if (argv[i] === '--out') out = argv[++i]
   else if (argv[i] === '-h' || argv[i] === '--help') {
-    console.log('Usage: dsh-jsonl [--profile <name>] [--out <file>] <task...>')
+    console.log('Usage: dsh-events [--profile <name>] [--out <file>] <task...>')
     process.exit(0)
   } else rest.push(argv[i])
 }
 const task = rest.join(' ')
 if (task.trim() === '') {
-  console.error('dsh-jsonl: a task is required, e.g. dsh-jsonl "run the tests"')
+  console.error('dsh-events: a task is required, e.g. dsh-events "run the tests"')
   process.exit(2)
 }
 
-const dir = mkdtempSync(join(tmpdir(), 'dsh-jsonl-'))
-const patch = join(dir, 'dsh-jsonl.patch.yml')
+const dir = mkdtempSync(join(tmpdir(), 'dsh-events-'))
+const patch = join(dir, 'dsh-events.patch.yml')
 // The task goes through the patch file, not argv. dsh's launcher does not honour
 // `--` as an end-of-options marker, so a task starting with `-` would be parsed
 // as a launcher flag (`dsh --profile headless "--version"` really does print the
@@ -43,7 +43,7 @@ const patch = join(dir, 'dsh-jsonl.patch.yml')
 // newlines and backslashes all survive.
 writeFileSync(patch, [
   '- insert:',
-  '    - id: jsonl',
+  '    - id: dsh-events',
   `      name: ${JSON.stringify(PLUGIN)}`,
   '- id: headless-runner',
   '  config:',
@@ -52,9 +52,9 @@ writeFileSync(patch, [
 ].join('\n'))
 
 const env = { ...process.env }
-if (out) env.DSH_JSONL_OUT = out
+if (out) env.DSH_EVENTS_OUT = out
 
-const child = spawn('dsh', ['--profile', profile, '--patch', patch, 'dsh-jsonl-task'], {
+const child = spawn('dsh', ['--profile', profile, '--patch', patch, 'dsh-events-task'], {
   stdio: 'inherit',
   env,
 })
@@ -62,6 +62,6 @@ const cleanup = () => { try { rmSync(dir, { recursive: true, force: true }) } ca
 child.on('exit', code => { cleanup(); process.exit(code ?? 1) })
 child.on('error', err => {
   cleanup()
-  console.error(`dsh-jsonl: could not run dsh — ${err.message}`)
+  console.error(`dsh-events: could not run dsh — ${err.message}`)
   process.exit(127)
 })

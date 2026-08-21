@@ -100,7 +100,7 @@ test('turn.end carries the error only when it failed', () => {
 test('the noisy events stay out unless raw is on', () => {
   const header = { seq: 11, type: 'request/header', data: { header: { system: 'x'.repeat(20000) } } }
   assert.equal(run([TURN_START, header]).some(e => e.type === 'raw'), false)
-  assert.equal(run([TURN_START, header], { DSH_JSONL_RAW: '1' }).some(e => e.type === 'raw'), true)
+  assert.equal(run([TURN_START, header], { DSH_EVENTS_RAW: '1' }).some(e => e.type === 'raw'), true)
 })
 
 test('malformed events never throw', () => {
