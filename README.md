@@ -75,7 +75,6 @@ headless only prints a single line at the end.
 OpenLess ships this plugin in production — the same file, pinned to a version.
 It is listed as an OpenLess affiliated project.
 
-Maintained independently by [@bigsongeth](https://github.com/bigsongeth).
 Please file issues here, not on the OpenLess or dsh trackers.
 
 ## Disclaimer
